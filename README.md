@@ -91,3 +91,69 @@ git rev-parse HEAD
 - [Page Object — к практике по архитектуре](https://playwright.dev/docs/pom)
 - [Спецификация API Testboard — к лабораторной](https://testboard.avito.com/docs/swagger.json)
 - [Как сделать форк репозитория](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
+
+## Лабораторная работа: создание объявлений и избранное
+
+### Настройка
+
+1. Установите зависимости и браузер:
+
+   ```bash
+   npm ci
+   npx playwright install chromium
+   ```
+
+2. Создайте файл `.env` по образцу `.env.example` и заполните:
+
+   - `E2E_USER_EMAIL` — почта учебного аккаунта Testboard
+   - `E2E_USER_PASSWORD` — пароль
+   - `BASE_URL` — адрес стенда (по умолчанию `https://testboard.avito.com`)
+
+   `.env` исключён из Git (см. `.gitignore`).
+
+3. Фотография для объявления лежит в `assets/test-photo.png`.
+
+### Запуск тестов лабораторной
+
+```bash
+# Все тесты лабораторной (create + favorites) с тремя повторами
+npx playwright test tests/create tests/favorites --repeat-each=3
+
+# Только тесты создания объявлений
+npx playwright test tests/create
+
+# Только тесты избранного
+npx playwright test tests/favorites
+```
+
+### Запуск всех тестов проекта
+
+```bash
+npm test
+```
+
+### Просмотр отчёта
+
+```bash
+npm run report
+```
+
+Или:
+
+```bash
+npx playwright show-report
+```
+
+### Структура
+
+- `tests/create/` — 5 тестов на создание объявления (1 позитивный + 4 негативных)
+- `tests/favorites/` — 5 тестов на избранное (4 позитивных + 1 негативный)
+- `pages/` — Page Objects (формы, каталог, карточка, избранное, мои объявления)
+- `helpers/` — API-хелперы (`auth.js` — логин, `advertisements.js` — создание/удаление объявлений)
+- `fixtures/` — фикстуры `authedPage`, `apiToken`, `testAdvertisement`, `testAdvertisements` с teardown-очисткой
+- `configs/` — `environment.js` (baseURL, loadCredentials)
+
+### Подготовка и очистка данных
+
+- Тесты создания работают от имени учебного пользователя через фикстуру `authedPage` (логин через API + внедрение токена в localStorage).
+- Тесты избранного работают гостем в браузере; объявления создаются через API от имени учебного аккаунта (фикстуры `testAdvertisement` / `testAdvertisements`) и удаляются в teardown после каждого теста — даже при падении.
