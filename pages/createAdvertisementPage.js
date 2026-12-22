@@ -56,6 +56,7 @@ export class CreateAdvertisementPage extends BasePage {
   }
 
   // Клик + ожидание успешного POST /advertisement — для позитивного теста
+  // Возвращает ID созданного объявления
   async submitAndWaitForCreation() {
     const responsePromise = this.page.waitForResponse(
       (r) =>
@@ -68,5 +69,7 @@ export class CreateAdvertisementPage extends BasePage {
     if (!response.ok()) {
       throw new Error(`Create advertisement failed: ${response.status()} ${await response.text()}`);
     }
+    const body = await response.json();
+    return body.id;
   }
 }

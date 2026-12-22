@@ -9,12 +9,14 @@ export class FavoritesPage extends BasePage {
     this.searchInput = page.locator('input[placeholder*="Поиск"]');
   }
 
-  async open() {
-    await this.page.goto('/favorites');
-  }
+  async open() { await this.page.goto('/favorites'); }
 
   getCardByTitle(title) {
-    return this.cards.filter({ hasText: title });
+    return this.cards.filter({ has: this.page.getByRole('heading', { name: title, exact: true }) });
+  }
+
+  getCardById(id) {
+    return this.cards.filter({ has: this.page.locator(`a[href="/advertisements/${id}"]`) });
   }
 
   getHeartOnCard(title) {

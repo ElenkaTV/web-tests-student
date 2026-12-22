@@ -22,14 +22,21 @@ export async function apiCreateAdvertisement(request, token, { title, descriptio
   if (!res.ok()) {
     throw new Error(`Create advertisement failed: ${res.status()} ${await res.text()}`);
   }
-  return res.json(); // { id, title, description, price, quantity, photos, ... }
+  return res.json();
+}
+
+export async function apiGetAdvertisement(request, token, id) {
+  const res = await request.get(`${baseURL}/api/v1/advertisement?id=${id}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok()) return null;
+  return res.json();
 }
 
 export async function apiDeleteAdvertisement(request, token, id) {
   const res = await request.delete(`${baseURL}/api/v1/advertisement?id=${id}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  // 404 — уже удалено, не считаем ошибкой
   if (!res.ok() && res.status() !== 404) {
     throw new Error(`Delete advertisement failed: ${res.status()} ${await res.text()}`);
   }

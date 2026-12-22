@@ -24,6 +24,7 @@ test.describe('Работа с избранным', () => {
 
     await fav.open();
     await expect(fav.getCardByTitle(testAdvertisement.title)).toBeVisible();
+    await expect(fav.getCardById(testAdvertisement.id)).toBeVisible(); // ← ID
   });
 
   test('Избранное сохраняется после перезагрузки', async ({ page, testAdvertisement }) => {

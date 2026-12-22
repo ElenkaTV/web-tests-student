@@ -7,9 +7,7 @@ export class CatalogPage extends BasePage {
     this.cards = page.locator('[data-marker="advertisement-card"]');
   }
 
-  async open() {
-    await this.page.goto('/');
-  }
+  async open() { await this.page.goto('/'); }
 
   async search(query) {
     await this.searchInput.fill(query);
@@ -17,7 +15,11 @@ export class CatalogPage extends BasePage {
   }
 
   getCardByTitle(title) {
-    return this.cards.filter({ hasText: title });
+    return this.cards.filter({ has: this.page.getByRole('heading', { name: title, exact: true }) });
+  }
+
+  getCardById(id) {
+    return this.cards.filter({ has: this.page.locator(`a[href="/advertisements/${id}"]`) });
   }
 
   getHeartOnCard(title) {
